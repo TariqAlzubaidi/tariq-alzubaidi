@@ -17,7 +17,7 @@ const html = readFileSync("src/lib/portfolio.html", "utf8")
   .replace("/* PORTFOLIO_CONTENT */", () => readFileSync("src/lib/portfolio-content.js", "utf8"))
   .replaceAll('"/__l5e/', `"${ASSET_HOST}/__l5e/`);
 mkdirSync("dist/certificates", { recursive: true });
-for (const name of ["hr-management-certificate.jpg", "hr-management-certificate.pdf", "hr-accounting-cost-certificate.jpg", "hr-accounting-cost-certificate.pdf"]) {
+for (const name of ["hr-management-certificate.jpg", "hr-management-certificate.pdf", "hr-accounting-cost-certificate.jpg", "hr-accounting-cost-certificate.pdf", "government-procedures-certificate.jpg", "government-procedures-certificate.pdf", "hr-legal-certificate.jpg", "hr-legal-certificate.pdf", "executive-secretarial-certificate.jpg", "executive-secretarial-certificate.pdf"]) {
   copyFileSync(`public/certificates/${name}`, `dist/certificates/${name}`);
 }
 writeFileSync("dist/index.html", html);
