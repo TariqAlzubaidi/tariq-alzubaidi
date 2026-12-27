@@ -152,6 +152,11 @@
   .project-copy>p,.section-intro,.role-overview,.job li{font-size:15px;line-height:1.65}
   .project-status,.project-number,.future-item .soon{font-size:12px}
 }
+/* KSU shield is taller than the square logo box; size its box to the shield's aspect ratio so it is never cropped. */
+.education-title .logo[data-k=ksu]{width:64px;height:auto;aspect-ratio:300/470;overflow:visible}
+.education-title .logo[data-k=ksu] img{width:100%;height:100%;object-fit:contain;padding:0}
+@media(max-width:800px){.education-title .logo[data-k=ksu]{width:46px}}
+@media(max-width:520px){.education-title .logo[data-k=ksu]{width:31px}}
 </style>
 <script defer src="./vendor/gsap/gsap.min.js"></script>
 <script defer src="./vendor/gsap/ScrollTrigger.min.js"></script>
