@@ -3,15 +3,15 @@ var CONFIG={photo:"/__l5e/assets-v1/9b91ff9b-9ecc-4a72-9260-5fc2cbf85a77/tariq-p
 // logos: set sgs / mpc / emdad to an image path or data URI when you have the files.
 // Each experience gets its own page at #/exp/<slug>.
 var EXPS=[
- {slug:"stc",logo:"stc",ini:"stc",co:"STC Group (CCC by STC) · Tamheer Program",role:"HR Operations Specialist",meta:"Saudi Arabia · Aug 2024 – Feb 2025",sum:"GOSI, Qiwa, payroll and onboarding work.",
+ {slug:"stc",logo:"stc",ini:"stc",co:"STC Group (CCC by STC) · Tamheer Program",role:"HR Operations Specialist",meta:"Jeddah, Saudi Arabia · Aug 2024 – Feb 2025",sum:"GOSI, Qiwa, payroll and onboarding work.",
   over:"HR operations role in the Tamheer Program at STC Group (CCC by STC), focused on GOSI, Qiwa, Oracle HRIS and HR compliance.",
   list:["Handled over 100 daily transactions in GOSI, maintaining accuracy and regulatory compliance.","Reduced payroll error rates by 30% through process optimization in Oracle HRIS.","Edited and updated 250+ employee contracts via Qiwa in alignment with labor laws.","Supported the onboarding process for 50+ new hires, including documentation and data entry.","Coordinated with internal teams on labor inspection requests and HR policy compliance documentation."],
   tools:["GOSI","Qiwa","Oracle HRIS","Onboarding","Payroll Coordination","HR Compliance"]},
- {slug:"sgs",logo:"sgs",ini:"SGS",co:"Saudi Ground Services",role:"Passenger Service Agent (Seasonal)",meta:"Saudi Arabia · Seasonal",sum:"Check-in counters, departure gates and boarding zones.",
+ {slug:"sgs",logo:"sgs",ini:"SGS",co:"Saudi Ground Services",role:"Passenger Service Agent (Seasonal)",meta:"Jeddah, Saudi Arabia · Seasonal",sum:"Check-in counters, departure gates and boarding zones.",
   over:"Seasonal airport role serving passengers at check-in counters and international departure gates.",
   list:["Assisted passengers at airport check-in counters by issuing boarding passes and processing baggage.","Verified passenger passports and boarding passes at international departure gates.","Managed boarding procedures by organizing passengers into boarding zones.","Ensured carry-on baggage complied with airline size and weight regulations."],
   tools:["Passenger Services","Customer Service","Problem Solving"]},
- {slug:"mpc",logo:"mpc",ini:"MPC",co:"MpcRaied Co.",role:"Marketing & Advertising Coordinator (Co-op)",meta:"Saudi Arabia · May 2022 – Mar 2023",sum:"Market research, content and marketing workshops.",
+ {slug:"mpc",logo:"mpc",ini:"MPC",co:"MpcRaied Co.",role:"Marketing & Advertising Coordinator (Co-op)",meta:"Jeddah, Saudi Arabia · May 2022 – Mar 2023",sum:"Market research, content and marketing workshops.",
   over:"Co-op marketing role covering market research, content creation and campaign delivery.",
   list:["Conducted market research to identify advertising strategies and audience engagement.","Assisted in content creation for campaigns and managed internal media production.","Organized marketing workshops and client communication efforts to support campaign execution.","Ensured timely delivery of creative assets and coordinated with the production team."],
   tools:["Market Research","Campaign Coordination","Content Creation"]}
