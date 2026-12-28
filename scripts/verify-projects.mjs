@@ -15,9 +15,9 @@ for (const [, body] of html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/g
   if (body.trim()) new Script(body, { filename: "dist/index.html inline script" });
 }
 
-const projectData = match("var PROJECTS=", "var FUTURE=");
+const projectData = match("var PROJECTS=", "var SKILLS=");
 const projects = new Function(projectData + "\nreturn PROJECTS;")();
-assert.equal(projects.length, 3);
+assert.equal(projects.length, 2);
 const excel = projects.find(p => p.slug === "employee-data-analysis");
 const powerbi = projects.find(p => p.slug === "hr-recruitment-dashboard");
 assert(excel?.study?.excel && powerbi?.study && !powerbi.study.excel);
@@ -30,16 +30,15 @@ function $(id) {
   return { set innerHTML(value) { cardHtml = value; } };
 }
 const escape = (value) => String(value).replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("<", "&lt;");
-const projectRender = match('$("#featured").innerHTML=PROJECTS.map(', '$("#futureGrid").innerHTML=');
+const projectRender = match('$("#featured").innerHTML=PROJECTS.map(', '$("#skillsGrid").innerHTML=');
 new Function("PROJECTS", "$", "esc", projectRender)(projects, $, escape);
 const cards = cardHtml.split('<article class="card project ').slice(1);
-assert.equal(cards.length, 3, "Expected three project cards");
+assert.equal(cards.length, 2, "Expected two project cards");
 assert(cards[0].includes('href="./hr-dashboard.html"'), "Power BI link must open Power BI");
 assert(cards[0].includes('href="#/project/hr-recruitment-dashboard"'));
 assert(cards[1].includes('href="#/project/employee-data-analysis"'), "Excel Explore must open Excel case study");
 assert(cards[1].includes('href="./employee-data-case-study/Employee_Data_Analysis.xlsx"'));
 assert(!cards[1].includes("hr-dashboard.html"), "Excel card must not link to Power BI");
-assert(!cards[2].includes("hr-dashboard.html"), "In-progress card must not link to Power BI");
 assert(html.includes('$("#chapter-current").textContent="05 / SELECTED WORK"'), "Project detail header must show Selected Work, not Introduction");
 assert(html.includes('class="case-bottom-nav"'), "Case studies should include return navigation after the outcome");
 assert(html.includes('mark(location.hash.startsWith("#/project/")?"projects":"home")'), "Direct case-study loads must highlight the project chapter");
