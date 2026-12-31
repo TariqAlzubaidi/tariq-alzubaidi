@@ -3,7 +3,6 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<script>try{if(localStorage.getItem("portfolio-lang")==="ar"){document.documentElement.lang="ar";document.documentElement.dir="rtl"}}catch(e){}</script>
 <title>Tariq Al-Zubaidi | HR & Administrative Professional</title>
 <meta name="description" content="Tariq Al-Zubaidi — HR & Administrative Professional specializing in HR operations, GOSI, Qiwa, Oracle HRIS, onboarding, compliance, and data-driven HR reporting.">
 <meta name="theme-color" content="#0a0a0a">
@@ -472,7 +471,7 @@ var CHAPTERS = {"INTRODUCTION":"المقدمة","THE PERSON":"نبذة عني","
 var originals = new WeakMap();
 var attrOriginals = new WeakMap();
 var lang = "en";
-try { lang = localStorage.getItem("portfolio-lang") === "ar" ? "ar" : "en"; } catch(e) {}
+try { localStorage.removeItem("portfolio-lang"); } catch(e) {}
 var btn = document.getElementById("lang");
 
 function translateString(s){
@@ -553,15 +552,14 @@ function applyMeta(){
   if (lang === "ar") document.title = translateString(document.title);
   else if (document.title.indexOf("طارق الزبيدي") >= 0) document.title = "Tariq Al-Zubaidi | HR & Administrative Professional";
 }
-function applyLang(next, persist){
+function applyLang(next){
   lang = next === "ar" ? "ar" : "en";
-  if (persist) { try { localStorage.setItem("portfolio-lang", lang); } catch(e) {} }
   applyMeta();
   walk(document.body);
   if (window.layout) window.layout();
   window.dispatchEvent(new Event("resize"));
 }
-if (btn) btn.addEventListener("click", function(){ applyLang(lang === "ar" ? "en" : "ar", true); });
+if (btn) btn.addEventListener("click", function(){ applyLang(lang === "ar" ? "en" : "ar"); });
 var observer = new MutationObserver(function(mutations){
   if (lang !== "ar") return;
   mutations.forEach(function(m){
@@ -570,7 +568,7 @@ var observer = new MutationObserver(function(mutations){
   });
 });
 observer.observe(document.body, {childList:true, subtree:true, characterData:true});
-applyLang(lang, false);
+applyLang("en");
 })();
 </script>
 
