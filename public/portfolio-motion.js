@@ -116,7 +116,7 @@
         intro
           .fromTo(
             ".portrait-window",
-            { clipPath: "inset(10% 15% 10% 15%)" },
+            { clipPath: "inset(0% 15% 10% 15%)" },
             { clipPath: "inset(0% 0% 0% 0%)", scale: 1.45, y: -36, duration: 1.2 },
             0,
           )
